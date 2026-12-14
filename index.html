@@ -86,6 +86,13 @@
   .lede{font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted);max-width:34em;margin:0 0 30px}
   .lede strong{color:var(--ink)}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .ca-pill{
+    margin-top:18px;border:1px solid rgba(198,241,53,.45);background:rgba(198,241,53,.06);
+    border-radius:16px;padding:14px 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;
+  }
+  .ca-pill .ca-label{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--lime);white-space:nowrap}
+  .ca-pill .ca-addr{font-family:var(--mono);font-size:13px;line-height:1.55;overflow-wrap:anywhere;flex:1 1 240px;min-width:0}
+  .ca-pill .copy-ca{flex:none}
   .live-strip{
     display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
     border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px;
@@ -242,7 +249,7 @@
     background:var(--bg2);color:var(--muted);font-family:var(--mono);font-size:12.5px;font-weight:700;
   }
   .guard-examples button:hover{border-color:var(--lime);color:var(--lime)}
-  .guard-note{color:var(--faint);font-size:13px;line-height:1.6;margin:18px 0 0}
+  .guard-note{color:var(--faint);font-size:13px;line-height:1.6;margin:18px 0 0;overflow-wrap:anywhere}
   .guard-note b{color:var(--amber)}
   .verdict-card{
     margin-top:22px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);
@@ -372,7 +379,7 @@
   summary::-webkit-details-marker{display:none}
   summary .plus{color:var(--amber);font-family:var(--mono);font-size:20px;flex:none;transition:transform .25s}
   details[open ] summary .plus{transform:rotate(45deg)}
-  details .a{padding:0 22px 20px;color:var(--muted);line-height:1.7;font-size:15px}
+  details .a{padding:0 22px 20px;color:var(--muted);line-height:1.7;font-size:15px;overflow-wrap:anywhere}
   details .a .mono{color:var(--amber);font-size:13.5px}
 
   footer{border-top:1px solid var(--line);margin-top:96px;padding:44px 0 54px;background:var(--bg2)}
@@ -381,7 +388,7 @@
   footer h4{margin:0 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
   footer a{display:flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none;font-size:14.5px}
   footer a:hover{color:var(--amber)}
-  .disclaimer{color:var(--faint);font-size:13px;line-height:1.7;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+  .disclaimer{color:var(--faint);font-size:13px;line-height:1.7;overflow-wrap:anywhere;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
   .toast{
     position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transform:translate(-50%,80px);background:var(--ink);color:#141205;font-weight:700;font-size:14.5px;
@@ -432,11 +439,16 @@
             <a class="btn primary" href="#guard">Check a token with Guard</a>
             <a class="btn" href="#simulator">Try the policy simulator</a>
           </div>
+          <div class="ca-pill">
+            <span class="ca-label">● $LATCH is live on Pons</span>
+            <span class="ca-addr">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>
+            <button class="btn small copy-ca" type="button" data-ca="0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0">Copy CA</button>
+          </div>
           <div class="live-strip" aria-label="Robinhood Chain live status">
             <div class="cell"><div class="k">Chain</div><div class="v">Robinhood<br>Chain · 4663</div></div>
             <div class="cell"><div class="k">Latest block <span class="live-dot">●</span></div><div class="v" id="liveBlock">syncing…</div></div>
             <div class="cell"><div class="k">Gas price</div><div class="v" id="liveGas">—</div></div>
-            <div class="cell"><div class="k">$LATCH</div><div class="v" style="color:var(--amber)">Coming soon<br>on Pons</div></div>
+            <div class="cell"><div class="k">$LATCH</div><div class="v" style="color:var(--lime)">Live on Pons<br><span style="color:var(--amber)">0x5f42…aec0</span></div></div>
           </div>
         </div>
 
@@ -602,11 +614,12 @@
           </form>
           <div class="guard-examples">
             <span>Canonical examples:</span>
+            <button type="button" data-guard-example="0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0">$LATCH</button>
             <button type="button" data-guard-example="0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73">WETH</button>
             <button type="button" data-guard-example="0x39dbed3a2bd333467115de45665cc57f813c4571">PONS</button>
             <button type="button" data-guard-example="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG</button>
           </div>
-          <p class="guard-note" id="guardHint">There is <b>no $LATCH contract yet</b> — so Guard blocks every token calling itself LATCH today. The same goes for anything wearing WETH, PONS, USDG or ETH from the wrong address.</p>
+          <p class="guard-note" id="guardHint"><b>$LATCH is live on Pons</b> — canonical contract <span class="mono">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>. Guard allows that exact address and blocks every other token calling itself LATCH or Latch Protocol. The same goes for anything wearing WETH, PONS, USDG or ETH from the wrong address.</p>
 
           <div class="verdict-card" id="guardVerdict" aria-live="polite">
             <div class="v-label">Guard verdict</div>
@@ -633,7 +646,7 @@
             </div>
             <div class="rule" id="ruleL2">
               <span class="r-no">L2</span>
-              <div><h3>Canonical registry</h3><p class="r-detail">Exact match against the known canonical contracts — WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.</p></div>
+              <div><h3>Canonical registry</h3><p class="r-detail">Exact match against the known canonical contracts — $LATCH, WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.</p></div>
               <span class="r-status">READY</span>
             </div>
             <div class="rule" id="ruleL3">
@@ -842,15 +855,20 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
     <div class="wrap">
       <div class="token">
         <div>
-          <span class="chip">TOKEN · COMING SOON ON PONS</span>
+          <span class="chip"><span class="pulse" aria-hidden="true"></span>TOKEN · LIVE ON PONS</span>
           <div class="ticker" style="margin-top:18px">$<span>LATCH</span></div>
-          <p>The protocol token for the agent authorization layer of Robinhood Chain. Launching on Pons — no date announced, no presale, no private round being sold in DMs.</p>
-          <p style="color:var(--amber);font-weight:700">There is no contract address yet. Anything claiming to be $LATCH today is not us — do not buy it.</p>
+          <p>The protocol token for the agent authorization layer of Robinhood Chain — now live on Pons. No presale, no private round being sold in DMs.</p>
+          <p style="color:var(--amber);font-weight:700">This is the only canonical $LATCH contract. Anything else claiming to be LATCH or Latch Protocol is a copycat — do not buy it.</p>
+          <div class="ca-pill" style="margin-top:22px">
+            <span class="ca-label">● $LATCH is live on Pons</span>
+            <span class="ca-addr">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>
+            <button class="btn small copy-ca" type="button" data-ca="0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0">Copy CA</button>
+          </div>
         </div>
         <div class="facts">
-          <div class="fact"><span class="k">Status</span><span class="v amber">Not launched</span></div>
+          <div class="fact"><span class="k">Status</span><span class="v" style="color:var(--lime)">● Live on Pons</span></div>
           <div class="fact"><span class="k">Launchpad</span><span class="v">Pons · Robinhood Chain</span></div>
-          <div class="fact"><span class="k">Contract</span><span class="v">— none yet —</span></div>
+          <div class="fact"><span class="k">Contract</span><span class="v">0x5f42…aec0</span></div>
           <div class="fact"><span class="k">Chain ID</span><span class="v">4663</span></div>
         </div>
       </div>
@@ -867,7 +885,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       <div class="faq">
         <details>
           <summary>Is Latch live right now?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a">Not yet. The MCP server and gateway are in development; the install snippets on this page are examples of the target interface, clearly labelled as such. The policy simulator and verdict stream are working demonstrations of the decision logic, running entirely in your browser.</div>
+          <div class="a">The $LATCH token is live on Pons (canonical contract 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0). The MCP server and gateway are still in development; the install snippets on this page are examples of the target interface, clearly labelled as such. The policy simulator and verdict stream are working demonstrations of the decision logic, running entirely in your browser.</div>
         </details>
         <details>
           <summary>Does Latch ever hold my keys or funds?<span class="plus" aria-hidden="true">+</span></summary>
@@ -882,8 +900,8 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
           <div class="a">You call <span class="mono">latch_revoke</span> with your owner signature. From the next knock onward, that agent gets DENY for everything. Spend caps and allowlists also bound the damage any single call can do before you even notice.</div>
         </details>
         <details>
-          <summary>Where and when does $LATCH launch?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a">On Pons, on Robinhood Chain (4663). No date and no contract address exist yet. When there is one, it will be published here first — verify the address character by character, because copycat tickers are guaranteed.</div>
+          <summary>Where is $LATCH live, and what is the contract?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">On Pons, on Robinhood Chain (4663). The canonical contract is <span class="mono">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span> — verify the address character by character, because copycat tickers are guaranteed. Any other token calling itself LATCH or Latch Protocol is not us.</div>
         </details>
         <details>
           <summary>Why Robinhood Chain?<span class="plus" aria-hidden="true">+</span></summary>
@@ -916,14 +934,14 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       </div>
       <div>
         <h4>Token</h4>
-        <a href="#token">$LATCH — coming soon</a>
+        <a href="#token">$LATCH — live on Pons</a>
         <a href="#pons">Pons launches</a>
         <a href="#faq">FAQ</a>
         <a href="https://x.com/uselatchxyz" target="_blank" rel="noopener noreferrer">X — @uselatchxyz ↗</a>
       </div>
     </div>
     <p class="disclaimer">
-      Latch Protocol is in development. The gateway, MCP server and $LATCH token are not live yet; install snippets are examples, and the terminal and simulator run simulated traffic in your browser. Connecting a wallet only reads your address and asks your wallet to switch to Robinhood Chain (4663) — no transaction is sent and no funds move. Latch will never ask for a seed phrase or private key. Nothing on this page is financial advice. Verify any future contract address here before trusting it anywhere else.
+      The $LATCH token is live on Pons at 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0. The Latch gateway and MCP server are still in development and not live yet; install snippets are examples, and the terminal and simulator run simulated traffic in your browser. Connecting a wallet only reads your address and asks your wallet to switch to Robinhood Chain (4663) — no transaction is sent and no funds move. Latch will never ask for a seed phrase or private key. Nothing on this page is financial advice. Verify the $LATCH contract address here before trusting it anywhere else.
     </p>
   </div>
 </footer>
@@ -1083,6 +1101,11 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   }
   $("#copyPolicy").addEventListener("click", function(){
     copyText(JSON.stringify(policyObject(), null, 2), "Policy JSON copied.");
+  });
+  $$(".copy-ca").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      copyText(btn.getAttribute("data-ca"), "$LATCH contract address copied.");
+    });
   });
 
   /* ---------- install tabs ---------- */
@@ -1302,6 +1325,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
 
   /* ---------- Latch Guard: token checker ---------- */
   var CANONICAL = {
+    "0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0": "LATCH",
     "0x0bd7d308f8e1639fab988df18a8011f41eacad73": "WETH",
     "0x39dbed3a2bd333467115de45665cc57f813c4571": "PONS",
     "0x5fc5360d0400a0fd4f2af552add042d716f1d168": "USDG"
@@ -1386,6 +1410,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   function copycatHit(name, symbol){
     var sym = String(symbol || "").toUpperCase().replace(/^\$/, "").trim();
     if (COPYCAT_TERMS[sym]) return "symbol “" + sym + "”";
+    if (String(name || "").toUpperCase().replace(/[^A-Z0-9]+/g, "").indexOf("LATCHPROTOCOL") > -1) return "name “Latch Protocol”";
     var tokens = String(name || "").toUpperCase().split(/[^A-Z0-9]+/);
     for (var i = 0; i < tokens.length; i++){
       if (COPYCAT_TERMS[tokens[i]]) return "name containing “" + tokens[i] + "”";
@@ -1400,7 +1425,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
     $("#guardIdentity").hidden = true;
     $("#guardMetrics").hidden = true;
     setRule("ruleL1", "", "READY", "Valid address format, then live eth_getCode against the Robinhood Chain RPC. No code means an EOA or nothing deployed — BLOCK.");
-    setRule("ruleL2", "", "READY", "Exact match against the known canonical contracts — WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.");
+    setRule("ruleL2", "", "READY", "Exact match against the known canonical contracts — $LATCH, WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.");
     setRule("ruleL3", "", "READY", "Reads ERC-20 name() and symbol() on-chain. Wearing WETH, PONS, USDG, ETH or LATCH from a non-canonical address is a copycat — BLOCK.");
     setRule("ruleL4", "", "READY", "DexScreener pairs on Robinhood Chain: deepest-pool liquidity, 24h volume and pair age. No market or a brand-new thin pool means WAIT; effectively no exit means BLOCK.");
   }
@@ -1439,7 +1464,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
     if (canonical){
       setRule("ruleL2", "pass", "CANONICAL", "Exact match: this is the canonical " + canonical + " contract on Robinhood Chain.");
     } else {
-      setRule("ruleL2", "unknown", "NOT CANONICAL", "Not WETH, PONS or USDG in the canonical registry. That alone is not a verdict — L3 and L4 decide.");
+      setRule("ruleL2", "unknown", "NOT CANONICAL", "Not $LATCH, WETH, PONS or USDG in the canonical registry. That alone is not a verdict — L3 and L4 decide.");
     }
 
     var codeP = guardRpc("eth_getCode", [addr, "latest"])
@@ -1485,7 +1510,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       if (hit){
         setRule("ruleL3", "block", "COPYCAT", "On-chain identity is “" + (name || "?") + "” ($" + (symbol || "?") + ") — " + hit +
           " from a non-canonical address. This is impersonating a known token" +
-          (hit.indexOf("LATCH") > -1 ? "; $LATCH has not launched and has no contract yet" : "") + ".");
+          (hit.indexOf("LATCH") > -1 ? "; canonical $LATCH is 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0" : "") + ".");
         blocks.push("copycat identity (" + hit + ")");
       } else if (name || symbol){
         setRule("ruleL3", "pass", "PASS", "On-chain identity: “" + (name || "unnamed") + "”" + (symbol ? " ($" + symbol + ")" : "") +
@@ -1563,12 +1588,16 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       }
       $("#guardMetrics").hidden = !metricsShown;
 
-      /* overall verdict */
-      if (blocks.length){
-        setVerdict("block", "BLOCK", "Do not touch this token: " + blocks.join("; ") + ".");
-      } else if (canonical){
+      /* overall verdict — a canonical contract that exists on-chain is ALLOW
+         on identity alone; market warnings are noted, not blocking. Only
+         proven absence of contract code blocks a canonical address. */
+      var noCode = blocks.indexOf("no contract code at this address") > -1;
+      if (canonical && !noCode){
+        var notes = waits.concat(blocks);
         setVerdict("allow", "ALLOW", "Canonical " + canonical + " contract — identity verified by exact address match." +
-          (waits.length ? " Note: " + waits.join("; ") + "." : ""));
+          (notes.length ? " Note: " + notes.join("; ") + "." : ""));
+      } else if (blocks.length){
+        setVerdict("block", "BLOCK", "Do not touch this token: " + blocks.join("; ") + ".");
       } else if (waits.length){
         setVerdict("wait", "WAIT", "Not cleared yet: " + waits.join("; ") + ". An agent should hold off until this resolves.");
       } else {
