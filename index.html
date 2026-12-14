@@ -61,7 +61,10 @@
   .btn.small{min-height:40px;padding:8px 16px;font-size:14px}
   .btn .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
   .btn.connected .dot{background:var(--lime);box-shadow:0 0 8px var(--lime)}
-  @media(max-width:820px){nav.links{display:none}.nav-in .btn{margin-left:auto}}
+  .x-link{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+  .x-link svg{flex:none}
+  @media(max-width:1020px){nav.links{display:none}.nav-in .x-link{margin-left:auto}}
+  @media(max-width:760px){.x-link .x-handle{display:none}.x-link{padding:8px 13px}}
 
   /* ---------- hero ---------- */
   .hero{padding:64px 0 40px;position:relative}
@@ -215,6 +218,75 @@
   pre{margin:0;padding:16px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);font-size:13px;line-height:1.7;color:#ddd8c4}
   pre .k{color:var(--amber)} pre .s{color:var(--lime)} pre .n{color:#7dd3fc} pre .c{color:var(--faint)}
 
+  /* guard */
+  .guard-grid{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}
+  @media(max-width:940px){.guard-grid{grid-template-columns:1fr}}
+  .guard-form label{font-weight:700;font-size:14.5px;display:block;margin-bottom:10px}
+  .guard-input{
+    width:100%;min-height:54px;border:1px solid var(--line2);border-radius:13px;background:#0c0c0a;
+    color:var(--ink);font-family:var(--mono);font-size:14px;padding:14px 16px;
+  }
+  .guard-input::placeholder{color:var(--faint)}
+  .guard-input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+  .guard-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .guard-actions .btn.primary{flex:1}
+  @media(max-width:640px){
+    .guard-actions .btn.primary{flex:1 1 100%}
+    .guard-actions .btn:not(.primary){flex:1}
+    .guard-input{font-size:13px}
+  }
+  .guard-actions .btn[disabled]{opacity:.55;cursor:wait;transform:none}
+  .guard-examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:13px;color:var(--faint)}
+  .guard-examples button{
+    min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid var(--line2);
+    background:var(--bg2);color:var(--muted);font-family:var(--mono);font-size:12.5px;font-weight:700;
+  }
+  .guard-examples button:hover{border-color:var(--lime);color:var(--lime)}
+  .guard-note{color:var(--faint);font-size:13px;line-height:1.6;margin:18px 0 0}
+  .guard-note b{color:var(--amber)}
+  .verdict-card{
+    margin-top:22px;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);
+    padding:22px;text-align:left;transition:border-color .25s;
+  }
+  .verdict-card .v-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+  .verdict-card .v-word{font-size:52px;font-weight:900;letter-spacing:.01em;line-height:1.05;margin:8px 0 6px;color:var(--faint)}
+  .verdict-card .v-reason{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0}
+  .verdict-card.is-allow{border-color:rgba(198,241,53,.55)} .verdict-card.is-allow .v-word{color:var(--lime)}
+  .verdict-card.is-wait{border-color:rgba(255,178,36,.55)} .verdict-card.is-wait .v-word{color:var(--amber)}
+  .verdict-card.is-block{border-color:rgba(255,81,71,.6)} .verdict-card.is-block .v-word{color:var(--red)}
+  .verdict-card.is-checking .v-word{color:var(--amber);animation:pulse 1.1s infinite}
+  @media(prefers-reduced-motion:reduce){.verdict-card.is-checking .v-word{animation:none}}
+  .guard-identity{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .guard-identity .g-name{font-weight:800;font-size:18px;overflow-wrap:anywhere}
+  .guard-identity .g-sym{font-family:var(--mono);color:var(--amber);font-size:14px}
+  .guard-identity .g-addr{font-family:var(--mono);color:var(--faint);font-size:12px;margin-top:6px;overflow-wrap:anywhere;line-height:1.6}
+  .guard-identity .g-meta{font-family:var(--mono);color:var(--faint);font-size:12px;margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .guard-identity .g-meta a{color:var(--amber)}
+  .rules{display:grid;gap:12px}
+  .rule{
+    border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:17px 19px;
+    display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:start;transition:border-color .25s;
+  }
+  .rule .r-no{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:13px;padding-top:3px}
+  .rule h3{margin:0;font-size:16px;font-weight:800}
+  .rule p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+  .rule .r-status{font-family:var(--mono);font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:6px;white-space:nowrap;background:#2c2c24;color:var(--muted)}
+  .rule.st-pass{border-color:rgba(198,241,53,.4)} .rule.st-pass .r-status{background:var(--lime);color:#131a02}
+  .rule.st-wait{border-color:rgba(255,178,36,.45)} .rule.st-wait .r-status{background:var(--amber);color:#1a1100}
+  .rule.st-block{border-color:rgba(255,81,71,.5)} .rule.st-block .r-status{background:var(--red);color:#fff}
+  .rule.st-unknown .r-status{background:#2c2c24;color:var(--amber)}
+  .guard-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:15px;overflow:hidden;margin-top:14px}
+  .guard-metrics[hidden]{display:none}
+  .guard-metrics .cell{background:var(--bg2);padding:14px 16px;min-width:0}
+  .guard-metrics .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--faint);text-transform:uppercase}
+  .guard-metrics .v{font-family:var(--mono);font-size:16px;font-weight:700;margin-top:5px;overflow-wrap:break-word}
+  @media(max-width:760px){.guard-metrics{grid-template-columns:1fr 1fr}.guard-metrics .cell:last-child{grid-column:1/-1}}
+  .verdict-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:640px){.verdict-legend{grid-template-columns:1fr}}
+  .verdict-legend .item{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:15px 17px}
+  .verdict-legend .item b{font-family:var(--mono);font-size:13px}
+  .verdict-legend .item p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   @media(max-width:940px){.steps{grid-template-columns:1fr 1fr}}
@@ -332,11 +404,13 @@
     <nav class="links" aria-label="Sections">
       <a href="#terminal">Terminal</a>
       <a href="#simulator">Simulator</a>
+      <a href="#guard">Guard</a>
       <a href="#mcp">MCP Tools</a>
       <a href="#architecture">Architecture</a>
       <a href="#token">$LATCH</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <a class="btn small x-link" href="https://x.com/uselatchxyz" target="_blank" rel="noopener noreferrer" aria-label="Latch Protocol on X — @uselatchxyz"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="x-handle">@uselatchxyz</span></a>
     <button class="btn small" id="connectBtn" type="button"><span class="dot" aria-hidden="true"></span><span id="connectLabel">Connect Wallet</span></button>
   </div>
 </header>
@@ -355,8 +429,8 @@
             then a signed receipt</strong> — before a single wei moves.
           </p>
           <div class="cta-row">
-            <a class="btn primary" href="#simulator">Try the policy simulator</a>
-            <a class="btn" href="#mcp">Explore MCP tools</a>
+            <a class="btn primary" href="#guard">Check a token with Guard</a>
+            <a class="btn" href="#simulator">Try the policy simulator</a>
           </div>
           <div class="live-strip" aria-label="Robinhood Chain live status">
             <div class="cell"><div class="k">Chain</div><div class="v">Robinhood<br>Chain · 4663</div></div>
@@ -506,11 +580,98 @@
     </div>
   </section>
 
+  <!-- ================= GUARD ================= -->
+  <section id="guard">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="no">03 / LATCH GUARD</span>
+        <h2>Check the token before the agent touches it.</h2>
+        <p>Paste any Robinhood Chain token contract and Guard runs four checks live — contract, canonical registry, copycat identity, and market liquidity — then answers in one word: <b style="color:var(--lime)">ALLOW</b>, <b style="color:var(--amber)">WAIT</b>, or <b style="color:var(--red)">BLOCK</b>. Read-only: no wallet connection, no signature, nothing sent.</p>
+      </div>
+      <div class="guard-grid">
+        <div class="panel">
+          <form class="guard-form" id="guardForm" autocomplete="off">
+            <label for="guardInput">Token contract address · Robinhood Chain 4663</label>
+            <input class="guard-input" id="guardInput" type="text" inputmode="text" spellcheck="false"
+                   placeholder="0x… paste token contract address" aria-describedby="guardHint" />
+            <div class="guard-actions">
+              <button class="btn primary" id="guardCheck" type="submit">Run Guard check</button>
+              <button class="btn" id="guardPaste" type="button">Paste</button>
+              <button class="btn" id="guardClear" type="button">Clear</button>
+            </div>
+          </form>
+          <div class="guard-examples">
+            <span>Canonical examples:</span>
+            <button type="button" data-guard-example="0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73">WETH</button>
+            <button type="button" data-guard-example="0x39dbed3a2bd333467115de45665cc57f813c4571">PONS</button>
+            <button type="button" data-guard-example="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG</button>
+          </div>
+          <p class="guard-note" id="guardHint">There is <b>no $LATCH contract yet</b> — so Guard blocks every token calling itself LATCH today. The same goes for anything wearing WETH, PONS, USDG or ETH from the wrong address.</p>
+
+          <div class="verdict-card" id="guardVerdict" aria-live="polite">
+            <div class="v-label">Guard verdict</div>
+            <div class="v-word" id="guardVerdictWord">—</div>
+            <p class="v-reason" id="guardVerdictReason">No token checked yet. Paste a contract address above and run the check.</p>
+            <div class="guard-identity" id="guardIdentity" hidden>
+              <div class="g-name" id="guardTokenName"></div>
+              <div class="g-addr" id="guardTokenAddr"></div>
+              <div class="g-meta">
+                <span id="guardCheckedAt"></span>
+                <button class="mini-btn" id="guardCopyAddr" type="button">Copy address</button>
+                <a id="guardDexLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Deepest pair on DexScreener ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rules" id="guardRules">
+            <div class="rule" id="ruleL1">
+              <span class="r-no">L1</span>
+              <div><h3>Contract exists</h3><p class="r-detail">Valid address format, then live <span class="mono">eth_getCode</span> against the Robinhood Chain RPC. No code means an EOA or nothing deployed — BLOCK.</p></div>
+              <span class="r-status">READY</span>
+            </div>
+            <div class="rule" id="ruleL2">
+              <span class="r-no">L2</span>
+              <div><h3>Canonical registry</h3><p class="r-detail">Exact match against the known canonical contracts — WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.</p></div>
+              <span class="r-status">READY</span>
+            </div>
+            <div class="rule" id="ruleL3">
+              <span class="r-no">L3</span>
+              <div><h3>Token identity &amp; copycats</h3><p class="r-detail">Reads ERC-20 <span class="mono">name()</span> and <span class="mono">symbol()</span> on-chain. Wearing WETH, PONS, USDG, ETH or LATCH from a non-canonical address is a copycat — BLOCK.</p></div>
+              <span class="r-status">READY</span>
+            </div>
+            <div class="rule" id="ruleL4">
+              <span class="r-no">L4</span>
+              <div><h3>Market &amp; liquidity</h3><p class="r-detail">DexScreener pairs on Robinhood Chain: deepest-pool liquidity, 24h volume and pair age. No market or a brand-new thin pool means WAIT; effectively no exit means BLOCK.</p></div>
+              <span class="r-status">READY</span>
+            </div>
+          </div>
+
+          <div class="guard-metrics" id="guardMetrics" hidden>
+            <div class="cell"><div class="k">Price (USD)</div><div class="v" id="mPrice">—</div></div>
+            <div class="cell"><div class="k">Liquidity · deepest pool</div><div class="v" id="mLiquidity">—</div></div>
+            <div class="cell"><div class="k">Volume · 24h</div><div class="v" id="mVolume">—</div></div>
+            <div class="cell"><div class="k">Pairs · Robinhood</div><div class="v" id="mPairs">—</div></div>
+            <div class="cell"><div class="k">Oldest pair age</div><div class="v" id="mAge">—</div></div>
+          </div>
+
+          <div class="verdict-legend">
+            <div class="item"><b style="color:var(--lime)">ALLOW</b><p>Canonical contract, or identity and market checks all pass. Still verify the address yourself before size.</p></div>
+            <div class="item"><b style="color:var(--amber)">WAIT</b><p>Something couldn't be verified, or the market is too new or thin. An agent should not buy yet.</p></div>
+            <div class="item"><b style="color:var(--red)">BLOCK</b><p>Copycat identity, no contract, or no realistic exit. Do not touch it.</p></div>
+          </div>
+          <p class="guard-note">Guard reads live chain and market data in your browser. If the RPC or DexScreener can't be reached it says so and answers WAIT rather than guessing. A verdict is a check, not a guarantee and not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= HOW IT WORKS ================= -->
   <section id="how">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="no">03 / HOW IT WORKS</span>
+        <span class="no">04 / HOW IT WORKS</span>
         <h2>Four beats between an agent and your funds.</h2>
         <p>No new wallet to learn, no seed phrase handed to a bot. The agent keeps its tools; Latch stands between the tool call and the signature.</p>
       </div>
@@ -543,7 +704,7 @@
   <section id="mcp">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="no">04 / MCP-NATIVE</span>
+        <span class="no">05 / MCP-NATIVE</span>
         <h2>Five tools. That's the whole surface.</h2>
         <p>Latch speaks Model Context Protocol, so any MCP-capable agent can knock without custom integration work. The server is in development — the interface below is the design target.</p>
       </div>
@@ -623,7 +784,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   <section id="architecture">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="no">05 / ARCHITECTURE</span>
+        <span class="no">06 / ARCHITECTURE</span>
         <h2>Small gate. Hard rules.</h2>
         <p>Latch deliberately does one thing: decide. It doesn't custody funds, doesn't hold your keys, and can't move anything on its own — it only answers knocks.</p>
       </div>
@@ -666,7 +827,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   <section id="pons">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="no">06 / WHAT AGENTS KNOCK ABOUT</span>
+        <span class="no">07 / WHAT AGENTS KNOCK ABOUT</span>
         <h2>Fresh Pons launches, as they land.</h2>
         <p>New launches are exactly where unsupervised agents get burned — copycats, drained pools, honeypots. Latch checks the contract before the agent's first buy, not after.</p>
       </div>
@@ -700,7 +861,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="no">07 / FAQ</span>
+        <span class="no">08 / FAQ</span>
         <h2>Straight answers.</h2>
       </div>
       <div class="faq">
@@ -749,6 +910,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
         <h4>Protocol</h4>
         <a href="#terminal">Verdict terminal</a>
         <a href="#simulator">Policy simulator</a>
+        <a href="#guard">Guard token checker</a>
         <a href="#mcp">MCP tools</a>
         <a href="#architecture">Architecture</a>
       </div>
@@ -757,6 +919,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
         <a href="#token">$LATCH — coming soon</a>
         <a href="#pons">Pons launches</a>
         <a href="#faq">FAQ</a>
+        <a href="https://x.com/uselatchxyz" target="_blank" rel="noopener noreferrer">X — @uselatchxyz ↗</a>
       </div>
     </div>
     <p class="disclaimer">
@@ -1136,6 +1299,325 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       });
   }
   loadLaunches();
+
+  /* ---------- Latch Guard: token checker ---------- */
+  var CANONICAL = {
+    "0x0bd7d308f8e1639fab988df18a8011f41eacad73": "WETH",
+    "0x39dbed3a2bd333467115de45665cc57f813c4571": "PONS",
+    "0x5fc5360d0400a0fd4f2af552add042d716f1d168": "USDG"
+  };
+  var COPYCAT_TERMS = { WETH:1, PONS:1, USDG:1, ETH:1, LATCH:1 };
+  var guardInput = $("#guardInput"), guardBtn = $("#guardCheck");
+  var guardRunId = 0, guardCurrentAddr = "";
+
+  function setRule(id, status, label, detail){
+    var el = $("#" + id);
+    el.className = "rule" + (status ? " st-" + status : "");
+    el.querySelector(".r-status").textContent = label;
+    if (detail != null) el.querySelector(".r-detail").textContent = detail;
+  }
+  function setVerdict(kind, word, reason){
+    var card = $("#guardVerdict");
+    card.className = "verdict-card" + (kind ? " is-" + kind : "");
+    $("#guardVerdictWord").textContent = word;
+    $("#guardVerdictReason").textContent = reason;
+  }
+  function fmtUsd(n){
+    if (n == null || !isFinite(n)) return "—";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+    if (n >= 1) return "$" + n.toFixed(2);
+    if (n > 0) return "$" + n.toPrecision(3);
+    return "$0";
+  }
+  function fmtAge(ms){
+    if (ms == null || !isFinite(ms)) return "—";
+    var mins = Math.max(0, Math.floor(ms / 60000));
+    if (mins < 1) return "just now";
+    if (mins < 60) return mins + "m";
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 48) return hrs + "h " + (mins % 60) + "m";
+    return Math.floor(hrs / 24) + "d " + (hrs % 24) + "h";
+  }
+  function fetchWithTimeout(url, opts, ms){
+    if (!("AbortController" in window)) return fetch(url, opts);
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, ms || 12000);
+    opts = opts || {}; opts.signal = ctl.signal;
+    return fetch(url, opts).then(function(r){ clearTimeout(timer); return r; },
+      function(e){ clearTimeout(timer); throw e; });
+  }
+  function guardRpc(method, params){
+    return fetchWithTimeout(RPC, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })
+    }).then(function(r){
+      if (!r.ok) throw new Error("RPC HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      if (j.error) { var e = new Error(j.error.message || "RPC error"); e.rpcError = true; throw e; }
+      return j.result;
+    });
+  }
+  function decodeAbiString(hex){
+    if (!hex || hex === "0x") return "";
+    var h = hex.slice(2);
+    try {
+      var bytes;
+      if (h.length >= 128 && parseInt(h.slice(0, 64), 16) === 32){
+        var len = parseInt(h.slice(64, 128), 16);
+        if (!isFinite(len) || len < 0 || len > 512) return "";
+        bytes = h.slice(128, 128 + len * 2);
+      } else {
+        bytes = h.slice(0, 64); /* bytes32-style symbol/name */
+      }
+      var out = "";
+      for (var i = 0; i + 1 < bytes.length; i += 2){
+        var code = parseInt(bytes.slice(i, i + 2), 16);
+        if (code === 0) continue;
+        out += String.fromCharCode(code);
+      }
+      /* repair UTF-8 that was read byte-by-byte */
+      try { out = decodeURIComponent(escape(out)); } catch(e){}
+      return out.trim();
+    } catch(e){ return ""; }
+  }
+  function copycatHit(name, symbol){
+    var sym = String(symbol || "").toUpperCase().replace(/^\$/, "").trim();
+    if (COPYCAT_TERMS[sym]) return "symbol “" + sym + "”";
+    var tokens = String(name || "").toUpperCase().split(/[^A-Z0-9]+/);
+    for (var i = 0; i < tokens.length; i++){
+      if (COPYCAT_TERMS[tokens[i]]) return "name containing “" + tokens[i] + "”";
+    }
+    return "";
+  }
+
+  function resetGuard(){
+    guardRunId++;
+    guardCurrentAddr = "";
+    setVerdict("", "—", "No token checked yet. Paste a contract address above and run the check.");
+    $("#guardIdentity").hidden = true;
+    $("#guardMetrics").hidden = true;
+    setRule("ruleL1", "", "READY", "Valid address format, then live eth_getCode against the Robinhood Chain RPC. No code means an EOA or nothing deployed — BLOCK.");
+    setRule("ruleL2", "", "READY", "Exact match against the known canonical contracts — WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.");
+    setRule("ruleL3", "", "READY", "Reads ERC-20 name() and symbol() on-chain. Wearing WETH, PONS, USDG, ETH or LATCH from a non-canonical address is a copycat — BLOCK.");
+    setRule("ruleL4", "", "READY", "DexScreener pairs on Robinhood Chain: deepest-pool liquidity, 24h volume and pair age. No market or a brand-new thin pool means WAIT; effectively no exit means BLOCK.");
+  }
+
+  function runGuard(raw){
+    var addr = String(raw || "").trim();
+    var runId = ++guardRunId;
+    $("#guardIdentity").hidden = true;
+    $("#guardMetrics").hidden = true;
+    $("#guardDexLink").hidden = true;
+
+    if (!addr){
+      toast("Paste a token contract address first.");
+      guardInput.focus();
+      return;
+    }
+    if (!/^0x[0-9a-fA-F]{40}$/.test(addr)){
+      guardCurrentAddr = "";
+      setRule("ruleL1", "block", "BLOCK", "Not a valid EVM address — expected 0x followed by 40 hex characters. Nothing was checked on-chain.");
+      setRule("ruleL2", "unknown", "SKIPPED", "Canonical check needs a valid address first.");
+      setRule("ruleL3", "unknown", "SKIPPED", "Identity check needs a valid address first.");
+      setRule("ruleL4", "unknown", "SKIPPED", "Market check needs a valid address first.");
+      setVerdict("block", "BLOCK", "That is not a valid contract address. Check for missing or extra characters and try again.");
+      return;
+    }
+
+    var lower = addr.toLowerCase();
+    var canonical = CANONICAL[lower] || "";
+    guardCurrentAddr = addr;
+    guardBtn.disabled = true;
+    guardBtn.textContent = "Checking…";
+    setVerdict("checking", "CHECKING", "Reading Robinhood Chain and DexScreener for " + shortAddr(addr) + " …");
+    setRule("ruleL1", "unknown", "…", "Calling eth_getCode on the Robinhood Chain RPC…");
+    setRule("ruleL3", "unknown", "…", "Calling name() and symbol() on the contract…");
+    setRule("ruleL4", "unknown", "…", "Asking DexScreener for Robinhood Chain pairs…");
+    if (canonical){
+      setRule("ruleL2", "pass", "CANONICAL", "Exact match: this is the canonical " + canonical + " contract on Robinhood Chain.");
+    } else {
+      setRule("ruleL2", "unknown", "NOT CANONICAL", "Not WETH, PONS or USDG in the canonical registry. That alone is not a verdict — L3 and L4 decide.");
+    }
+
+    var codeP = guardRpc("eth_getCode", [addr, "latest"])
+      .then(function(code){ return { ok: true, code: code || "0x" }; })
+      .catch(function(e){ return { ok: false, error: e }; });
+
+    function ethCall(selector){
+      return guardRpc("eth_call", [{ to: addr, data: selector }, "latest"]);
+    }
+    var identityP = Promise.all([
+      ethCall("0x06fdde03").then(decodeAbiString).catch(function(){ return null; }),
+      ethCall("0x95d89b41").then(decodeAbiString).catch(function(){ return null; }),
+      ethCall("0x313ce567").then(function(h){
+        var n = parseInt(h, 16); return isFinite(n) && n >= 0 && n <= 36 ? n : null;
+      }).catch(function(){ return null; })
+    ]).then(function(r){ return { name: r[0], symbol: r[1], decimals: r[2] }; });
+
+    var dexP = fetchWithTimeout("https://api.dexscreener.com/latest/dex/tokens/" + addr, {})
+      .then(function(r){ if (!r.ok) throw new Error("DexScreener HTTP " + r.status); return r.json(); })
+      .then(function(data){ return { ok: true, pairs: (data && data.pairs) || [] }; })
+      .catch(function(e){ return { ok: false, error: e }; });
+
+    Promise.all([codeP, identityP, dexP]).then(function(results){
+      if (runId !== guardRunId) return;
+      var code = results[0], identity = results[1], dex = results[2];
+      var blocks = [], waits = [];
+
+      /* L1 — contract exists */
+      if (!code.ok){
+        setRule("ruleL1", "unknown", "UNKNOWN", "Robinhood Chain RPC could not be reached, so contract code could not be verified. Guard will not guess.");
+        waits.push("contract code could not be verified (RPC unreachable)");
+      } else if (!code.code || code.code === "0x"){
+        setRule("ruleL1", "block", "BLOCK", "No contract code at this address on Robinhood Chain — it is an EOA (wallet) or nothing is deployed there.");
+        blocks.push("no contract code at this address");
+      } else {
+        var bytes = Math.floor((code.code.length - 2) / 2);
+        setRule("ruleL1", "pass", "PASS", "Contract code found on Robinhood Chain (" + bytes.toLocaleString("en-US") + " bytes deployed).");
+      }
+
+      /* L3 — identity & copycats */
+      var name = identity.name || "", symbol = identity.symbol || "";
+      var hit = canonical ? "" : copycatHit(name, symbol);
+      if (hit){
+        setRule("ruleL3", "block", "COPYCAT", "On-chain identity is “" + (name || "?") + "” ($" + (symbol || "?") + ") — " + hit +
+          " from a non-canonical address. This is impersonating a known token" +
+          (hit.indexOf("LATCH") > -1 ? "; $LATCH has not launched and has no contract yet" : "") + ".");
+        blocks.push("copycat identity (" + hit + ")");
+      } else if (name || symbol){
+        setRule("ruleL3", "pass", "PASS", "On-chain identity: “" + (name || "unnamed") + "”" + (symbol ? " ($" + symbol + ")" : "") +
+          (identity.decimals != null ? ", " + identity.decimals + " decimals" : "") +
+          (canonical ? " — matches the canonical " + canonical + " registry entry." : " — no canonical name or symbol being impersonated."));
+      } else if (canonical){
+        setRule("ruleL3", "unknown", "UNKNOWN", "name()/symbol() did not answer, but the address itself is the canonical " + canonical + " contract, so identity rests on L2.");
+      } else {
+        setRule("ruleL3", "wait", "WAIT", "name() and symbol() did not answer — not a standard ERC-20, or the RPC could not serve the call. Identity is unverified.");
+        waits.push("token identity could not be verified");
+      }
+
+      /* identity header */
+      var displayName = name || (canonical ? canonical : "Unknown token");
+      $("#guardTokenName").innerHTML = esc(displayName) +
+        (symbol ? ' <span class="g-sym">$' + esc(symbol) + "</span>" : "") +
+        (canonical ? ' <span class="g-sym">· canonical</span>' : "");
+      $("#guardTokenAddr").textContent = addr;
+      $("#guardCheckedAt").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      $("#guardIdentity").hidden = false;
+
+      /* L4 — market & liquidity */
+      var metricsShown = false;
+      if (!dex.ok){
+        setRule("ruleL4", "unknown", "UNKNOWN", "DexScreener could not be reached, so liquidity, volume and pair age are unknown. Guard will not invent market data.");
+        waits.push("market data unavailable (DexScreener unreachable)");
+      } else {
+        var pairs = dex.pairs.filter(function(p){
+          return String(p.chainId || "").toLowerCase() === "robinhood";
+        });
+        if (!pairs.length){
+          setRule("ruleL4", "wait", "WAIT", "No DexScreener pairs on Robinhood Chain for this contract. There is no visible market or exit liquidity yet — an agent should not buy blind.");
+          waits.push("no market found on Robinhood Chain");
+          $("#mPrice").textContent = "—"; $("#mLiquidity").textContent = "—";
+          $("#mVolume").textContent = "—"; $("#mPairs").textContent = "0"; $("#mAge").textContent = "—";
+          metricsShown = true;
+        } else {
+          var deepest = pairs.slice().sort(function(a, b){
+            return ((b.liquidity && b.liquidity.usd) || 0) - ((a.liquidity && a.liquidity.usd) || 0);
+          })[0];
+          var liq = (deepest.liquidity && deepest.liquidity.usd) || 0;
+          var vol24 = pairs.reduce(function(sum, p){ return sum + ((p.volume && p.volume.h24) || 0); }, 0);
+          var created = pairs.map(function(p){ return p.pairCreatedAt; }).filter(function(t){ return t > 0; });
+          var ageMs = created.length ? Date.now() - Math.min.apply(null, created) : null;
+          var isBase = deepest.baseToken && String(deepest.baseToken.address || "").toLowerCase() === lower;
+          $("#mPrice").textContent = isBase && deepest.priceUsd ? fmtUsd(parseFloat(deepest.priceUsd)) : "—";
+          $("#mLiquidity").textContent = fmtUsd(liq);
+          $("#mVolume").textContent = fmtUsd(vol24);
+          $("#mPairs").textContent = String(pairs.length);
+          $("#mAge").textContent = fmtAge(ageMs);
+          metricsShown = true;
+          if (deepest.url){
+            var link = $("#guardDexLink");
+            link.href = deepest.url; link.hidden = false;
+          }
+          var market = "Deepest pool liquidity " + fmtUsd(liq) + ", 24h volume " + fmtUsd(vol24) +
+            " across " + pairs.length + (pairs.length === 1 ? " pair" : " pairs") +
+            (ageMs != null ? ", oldest pair " + fmtAge(ageMs) + " old" : "") + ".";
+          if (liq < 1000){
+            setRule("ruleL4", "block", "BLOCK", market + " Under $1K of pool liquidity means there is effectively no exit — a buy would be trapped.");
+            blocks.push("effectively no exit liquidity (" + fmtUsd(liq) + ")");
+          } else if (liq < 10000){
+            setRule("ruleL4", "wait", "WAIT", market + " Liquidity is thin — slippage and exit risk are high until the pool deepens.");
+            waits.push("thin liquidity (" + fmtUsd(liq) + " in the deepest pool)");
+          } else if (ageMs != null && ageMs < 60 * 60 * 1000){
+            setRule("ruleL4", "wait", "WAIT", market + " The market is under an hour old — too new to trust, however deep it looks.");
+            waits.push("market under an hour old");
+          } else if (vol24 <= 0){
+            setRule("ruleL4", "wait", "WAIT", market + " No trading volume in the last 24h — a stale pool is not a market.");
+            waits.push("no 24h trading volume");
+          } else {
+            setRule("ruleL4", "pass", "PASS", market + " Liquidity, volume and age all clear the Guard bar.");
+          }
+        }
+      }
+      $("#guardMetrics").hidden = !metricsShown;
+
+      /* overall verdict */
+      if (blocks.length){
+        setVerdict("block", "BLOCK", "Do not touch this token: " + blocks.join("; ") + ".");
+      } else if (canonical){
+        setVerdict("allow", "ALLOW", "Canonical " + canonical + " contract — identity verified by exact address match." +
+          (waits.length ? " Note: " + waits.join("; ") + "." : ""));
+      } else if (waits.length){
+        setVerdict("wait", "WAIT", "Not cleared yet: " + waits.join("; ") + ". An agent should hold off until this resolves.");
+      } else {
+        setVerdict("allow", "ALLOW", "Contract, identity and market checks all pass. Verify the address character by character before any size — ALLOW is a check, not a guarantee.");
+      }
+    }).catch(function(){
+      if (runId !== guardRunId) return;
+      setVerdict("wait", "WAIT", "The check could not complete from your browser. Nothing was verified, so Guard answers WAIT rather than guessing.");
+    }).then(function(){
+      if (runId !== guardRunId) return;
+      guardBtn.disabled = false;
+      guardBtn.textContent = "Run Guard check";
+    });
+  }
+
+  $("#guardForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    runGuard(guardInput.value);
+  });
+  $("#guardPaste").addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(text){
+        if (text && text.trim()){
+          guardInput.value = text.trim();
+          runGuard(guardInput.value);
+        } else toast("Clipboard is empty — copy a contract address first.");
+      }).catch(function(){
+        toast("Clipboard access was blocked. Long-press the field and paste manually.");
+        guardInput.focus();
+      });
+    } else {
+      toast("Paste is not available here. Long-press the field and paste manually.");
+      guardInput.focus();
+    }
+  });
+  $("#guardClear").addEventListener("click", function(){
+    guardInput.value = "";
+    resetGuard();
+    guardInput.focus();
+  });
+  $$("[data-guard-example]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      guardInput.value = btn.getAttribute("data-guard-example");
+      runGuard(guardInput.value);
+    });
+  });
+  $("#guardCopyAddr").addEventListener("click", function(){
+    if (guardCurrentAddr) copyText(guardCurrentAddr, "Contract address copied.");
+  });
 
   /* ---------- wallet connect (EIP-6963 + EIP-1193) ---------- */
   var discovered = [];
