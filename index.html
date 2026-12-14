@@ -86,13 +86,10 @@
   .lede{font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted);max-width:34em;margin:0 0 30px}
   .lede strong{color:var(--ink)}
   .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-  .ca-pill{
+  .live-note{
     margin-top:18px;border:1px solid rgba(198,241,53,.45);background:rgba(198,241,53,.06);
-    border-radius:16px;padding:14px 16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;
+    border-radius:16px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--lime);
   }
-  .ca-pill .ca-label{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--lime);white-space:nowrap}
-  .ca-pill .ca-addr{font-family:var(--mono);font-size:13px;line-height:1.55;overflow-wrap:anywhere;flex:1 1 240px;min-width:0}
-  .ca-pill .copy-ca{flex:none}
   .live-strip{
     display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
     border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px;
@@ -439,16 +436,12 @@
             <a class="btn primary" href="#guard">Check a token with Guard</a>
             <a class="btn" href="#simulator">Try the policy simulator</a>
           </div>
-          <div class="ca-pill">
-            <span class="ca-label">● $LATCH is live on Pons</span>
-            <span class="ca-addr">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>
-            <button class="btn small copy-ca" type="button" data-ca="0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0">Copy CA</button>
-          </div>
+          <div class="live-note">● $LATCH is live on Pons</div>
           <div class="live-strip" aria-label="Robinhood Chain live status">
             <div class="cell"><div class="k">Chain</div><div class="v">Robinhood<br>Chain · 4663</div></div>
             <div class="cell"><div class="k">Latest block <span class="live-dot">●</span></div><div class="v" id="liveBlock">syncing…</div></div>
             <div class="cell"><div class="k">Gas price</div><div class="v" id="liveGas">—</div></div>
-            <div class="cell"><div class="k">$LATCH</div><div class="v" style="color:var(--lime)">Live on Pons<br><span style="color:var(--amber)">0x5f42…aec0</span></div></div>
+            <div class="cell"><div class="k">$LATCH</div><div class="v" style="color:var(--lime)">Live on Pons</div></div>
           </div>
         </div>
 
@@ -619,7 +612,7 @@
             <button type="button" data-guard-example="0x39dbed3a2bd333467115de45665cc57f813c4571">PONS</button>
             <button type="button" data-guard-example="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG</button>
           </div>
-          <p class="guard-note" id="guardHint"><b>$LATCH is live on Pons</b> — canonical contract <span class="mono">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>. Guard allows that exact address and blocks every other token calling itself LATCH or Latch Protocol. The same goes for anything wearing WETH, PONS, USDG or ETH from the wrong address.</p>
+          <p class="guard-note" id="guardHint"><b>$LATCH is live on Pons.</b> Guard allows the canonical $LATCH contract and blocks every other token calling itself LATCH or Latch Protocol. The same goes for anything wearing WETH, PONS, USDG or ETH from the wrong address.</p>
 
           <div class="verdict-card" id="guardVerdict" aria-live="polite">
             <div class="v-label">Guard verdict</div>
@@ -858,17 +851,12 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
           <span class="chip"><span class="pulse" aria-hidden="true"></span>TOKEN · LIVE ON PONS</span>
           <div class="ticker" style="margin-top:18px">$<span>LATCH</span></div>
           <p>The protocol token for the agent authorization layer of Robinhood Chain — now live on Pons. No presale, no private round being sold in DMs.</p>
-          <p style="color:var(--amber);font-weight:700">This is the only canonical $LATCH contract. Anything else claiming to be LATCH or Latch Protocol is a copycat — do not buy it.</p>
-          <div class="ca-pill" style="margin-top:22px">
-            <span class="ca-label">● $LATCH is live on Pons</span>
-            <span class="ca-addr">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span>
-            <button class="btn small copy-ca" type="button" data-ca="0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0">Copy CA</button>
-          </div>
+          <p style="color:var(--amber);font-weight:700">Watch for copycats claiming to be LATCH or Latch Protocol — run any token through Guard above before buying it.</p>
+          <div class="live-note" style="margin-top:22px">● $LATCH is live on Pons</div>
         </div>
         <div class="facts">
           <div class="fact"><span class="k">Status</span><span class="v" style="color:var(--lime)">● Live on Pons</span></div>
           <div class="fact"><span class="k">Launchpad</span><span class="v">Pons · Robinhood Chain</span></div>
-          <div class="fact"><span class="k">Contract</span><span class="v">0x5f42…aec0</span></div>
           <div class="fact"><span class="k">Chain ID</span><span class="v">4663</span></div>
         </div>
       </div>
@@ -885,7 +873,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       <div class="faq">
         <details>
           <summary>Is Latch live right now?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a">The $LATCH token is live on Pons (canonical contract 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0). The MCP server and gateway are still in development; the install snippets on this page are examples of the target interface, clearly labelled as such. The policy simulator and verdict stream are working demonstrations of the decision logic, running entirely in your browser.</div>
+          <div class="a">The $LATCH token is live on Pons. The MCP server and gateway are still in development; the install snippets on this page are examples of the target interface, clearly labelled as such. The policy simulator and verdict stream are working demonstrations of the decision logic, running entirely in your browser.</div>
         </details>
         <details>
           <summary>Does Latch ever hold my keys or funds?<span class="plus" aria-hidden="true">+</span></summary>
@@ -900,8 +888,8 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
           <div class="a">You call <span class="mono">latch_revoke</span> with your owner signature. From the next knock onward, that agent gets DENY for everything. Spend caps and allowlists also bound the damage any single call can do before you even notice.</div>
         </details>
         <details>
-          <summary>Where is $LATCH live, and what is the contract?<span class="plus" aria-hidden="true">+</span></summary>
-          <div class="a">On Pons, on Robinhood Chain (4663). The canonical contract is <span class="mono">0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0</span> — verify the address character by character, because copycat tickers are guaranteed. Any other token calling itself LATCH or Latch Protocol is not us.</div>
+          <summary>Where is $LATCH live?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="a">On Pons, on Robinhood Chain (4663). Copycat tickers are guaranteed, so run any token claiming to be LATCH or Latch Protocol through Guard above before buying — anything Guard blocks is not us.</div>
         </details>
         <details>
           <summary>Why Robinhood Chain?<span class="plus" aria-hidden="true">+</span></summary>
@@ -941,7 +929,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       </div>
     </div>
     <p class="disclaimer">
-      The $LATCH token is live on Pons at 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0. The Latch gateway and MCP server are still in development and not live yet; install snippets are examples, and the terminal and simulator run simulated traffic in your browser. Connecting a wallet only reads your address and asks your wallet to switch to Robinhood Chain (4663) — no transaction is sent and no funds move. Latch will never ask for a seed phrase or private key. Nothing on this page is financial advice. Verify the $LATCH contract address here before trusting it anywhere else.
+      The $LATCH token is live on Pons. The Latch gateway and MCP server are still in development and not live yet; install snippets are examples, and the terminal and simulator run simulated traffic in your browser. Connecting a wallet only reads your address and asks your wallet to switch to Robinhood Chain (4663) — no transaction is sent and no funds move. Latch will never ask for a seed phrase or private key. Nothing on this page is financial advice. Verify any token claiming to be $LATCH with Guard before trusting it.
     </p>
   </div>
 </footer>
@@ -1101,11 +1089,6 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   }
   $("#copyPolicy").addEventListener("click", function(){
     copyText(JSON.stringify(policyObject(), null, 2), "Policy JSON copied.");
-  });
-  $$(".copy-ca").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      copyText(btn.getAttribute("data-ca"), "$LATCH contract address copied.");
-    });
   });
 
   /* ---------- install tabs ---------- */
@@ -1509,8 +1492,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       var hit = canonical ? "" : copycatHit(name, symbol);
       if (hit){
         setRule("ruleL3", "block", "COPYCAT", "On-chain identity is “" + (name || "?") + "” ($" + (symbol || "?") + ") — " + hit +
-          " from a non-canonical address. This is impersonating a known token" +
-          (hit.indexOf("LATCH") > -1 ? "; canonical $LATCH is 0x5f422b9b22e247f254f1110fc6cac7b6a8f7aec0" : "") + ".");
+          " from a non-canonical address. This is impersonating a known token.");
         blocks.push("copycat identity (" + hit + ")");
       } else if (name || symbol){
         setRule("ruleL3", "pass", "PASS", "On-chain identity: “" + (name || "unnamed") + "”" + (symbol ? " ($" + symbol + ")" : "") +
