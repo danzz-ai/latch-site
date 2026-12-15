@@ -91,12 +91,6 @@
     border-radius:16px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--lime);
     display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
   }
-  .live-note .ca-addr{color:var(--ink);font-weight:500;overflow-wrap:anywhere;min-width:0;flex:1 1 260px}
-  .ca-copy{
-    min-height:38px;padding:8px 15px;border-radius:10px;border:1px solid rgba(198,241,53,.55);
-    background:rgba(198,241,53,.12);color:var(--lime);font-family:var(--mono);font-size:12.5px;font-weight:700;flex:none;
-  }
-  .ca-copy:hover{background:rgba(198,241,53,.22)}
   .live-strip{
     display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
     border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px;
@@ -443,7 +437,7 @@
             <a class="btn primary" href="#guard">Check a token with Guard</a>
             <a class="btn" href="#simulator">Try the policy simulator</a>
           </div>
-          <div class="live-note"><span>● $LATCH is live on Pons</span><span class="ca-addr">0xbb217c12b994cdcdf5bce54dc3bf3a65abd2c1ad</span><button class="ca-copy" type="button" data-copy-ca aria-label="Copy $LATCH contract address">Copy CA</button></div>
+          <div class="live-note"><span>● $LATCH is live on Pons</span></div>
           <div class="live-strip" aria-label="Robinhood Chain live status">
             <div class="cell"><div class="k">Chain</div><div class="v">Robinhood<br>Chain · 4663</div></div>
             <div class="cell"><div class="k">Latest block <span class="live-dot">●</span></div><div class="v" id="liveBlock">syncing…</div></div>
@@ -614,7 +608,7 @@
           </form>
           <div class="guard-examples">
             <span>Canonical examples:</span>
-            <button type="button" data-guard-example="0xbb217c12b994cdcdf5bce54dc3bf3a65abd2c1ad">$LATCH</button>
+            <button type="button" data-guard-example="latch">$LATCH</button>
             <button type="button" data-guard-example="0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73">WETH</button>
             <button type="button" data-guard-example="0x39dbed3a2bd333467115de45665cc57f813c4571">PONS</button>
             <button type="button" data-guard-example="0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168">USDG</button>
@@ -859,7 +853,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
           <div class="ticker" style="margin-top:18px">$<span>LATCH</span></div>
           <p>The protocol token for the agent authorization layer of Robinhood Chain — now live on Pons. No presale, no private round being sold in DMs.</p>
           <p style="color:var(--amber);font-weight:700">Watch for copycats claiming to be LATCH or Latch Protocol — run any token through Guard above before buying it.</p>
-          <div class="live-note" style="margin-top:22px"><span>● $LATCH is live on Pons</span><span class="ca-addr">0xbb217c12b994cdcdf5bce54dc3bf3a65abd2c1ad</span><button class="ca-copy" type="button" data-copy-ca aria-label="Copy $LATCH contract address">Copy CA</button></div>
+          <div class="live-note" style="margin-top:22px"><span>● $LATCH is live on Pons</span></div>
         </div>
         <div class="facts">
           <div class="fact"><span class="k">Status</span><span class="v" style="color:var(--lime)">● Live on Pons</span></div>
@@ -1097,12 +1091,6 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   $("#copyPolicy").addEventListener("click", function(){
     copyText(JSON.stringify(policyObject(), null, 2), "Policy JSON copied.");
   });
-  $$("[data-copy-ca]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      copyText("0xbb217c12b994cdcdf5bce54dc3bf3a65abd2c1ad", "$LATCH contract address copied.");
-    });
-  });
-
   /* ---------- install tabs ---------- */
   $$(".tab").forEach(function(tab){
     tab.addEventListener("click", function(){
@@ -1303,6 +1291,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
           var name = t.name || t.token_name || "Unnamed launch";
           var sym = t.symbol || t.ticker || "";
           var addr = t.address || t.contract || t.token_address || t.ca || "";
+          if (typeof CANONICAL !== "undefined" && CANONICAL[String(addr).toLowerCase()] === "LATCH") addr = "";
           html += '<div class="launch"><div class="l-name">' + esc(name) + (sym ? ' <span class="l-sym">$' + esc(sym) + '</span>' : "") + '</div>' +
             (addr ? '<div class="l-addr">' + esc(addr) + '</div>' : "") + '</div>';
         });
@@ -1418,6 +1407,8 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
     guardCurrentAddr = "";
     setVerdict("", "—", "No token checked yet. Paste a contract address above and run the check.");
     $("#guardIdentity").hidden = true;
+    $("#guardTokenAddr").hidden = false;
+    $("#guardCopyAddr").hidden = false;
     $("#guardMetrics").hidden = true;
     setRule("ruleL1", "", "READY", "Valid address format, then live eth_getCode against the Robinhood Chain RPC. No code means an EOA or nothing deployed — BLOCK.");
     setRule("ruleL2", "", "READY", "Exact match against the known canonical contracts — $LATCH, WETH, PONS, USDG. A canonical address is ALLOW on identity alone; anything else is judged on L3 and L4.");
@@ -1425,7 +1416,7 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
     setRule("ruleL4", "", "READY", "DexScreener pairs on Robinhood Chain: deepest-pool liquidity, 24h volume and pair age. No market or a brand-new thin pool means WAIT; effectively no exit means BLOCK.");
   }
 
-  function runGuard(raw){
+  function runGuard(raw, hideAddr){
     var addr = String(raw || "").trim();
     var runId = ++guardRunId;
     $("#guardIdentity").hidden = true;
@@ -1449,10 +1440,11 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
 
     var lower = addr.toLowerCase();
     var canonical = CANONICAL[lower] || "";
+    hideAddr = hideAddr || canonical === "LATCH";
     guardCurrentAddr = addr;
     guardBtn.disabled = true;
     guardBtn.textContent = "Checking…";
-    setVerdict("checking", "CHECKING", "Reading Robinhood Chain and DexScreener for " + shortAddr(addr) + " …");
+    setVerdict("checking", "CHECKING", hideAddr ? "Reading Robinhood Chain and DexScreener …" : "Reading Robinhood Chain and DexScreener for " + shortAddr(addr) + " …");
     setRule("ruleL1", "unknown", "…", "Calling eth_getCode on the Robinhood Chain RPC…");
     setRule("ruleL3", "unknown", "…", "Calling name() and symbol() on the contract…");
     setRule("ruleL4", "unknown", "…", "Asking DexScreener for Robinhood Chain pairs…");
@@ -1522,7 +1514,10 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
       $("#guardTokenName").innerHTML = esc(displayName) +
         (symbol ? ' <span class="g-sym">$' + esc(symbol) + "</span>" : "") +
         (canonical ? ' <span class="g-sym">· canonical</span>' : "");
-      $("#guardTokenAddr").textContent = addr;
+      var addrEl = $("#guardTokenAddr");
+      addrEl.textContent = hideAddr ? "" : addr;
+      addrEl.hidden = !!hideAddr;
+      $("#guardCopyAddr").hidden = !!hideAddr;
       $("#guardCheckedAt").textContent = "Checked " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       $("#guardIdentity").hidden = false;
 
@@ -1634,8 +1629,15 @@ claude mcp add latch -- npx -y @latch-protocol/mcp \
   });
   $$("[data-guard-example]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      guardInput.value = btn.getAttribute("data-guard-example");
-      runGuard(guardInput.value);
+      var ex = btn.getAttribute("data-guard-example");
+      if (ex === "latch"){
+        guardInput.value = "";
+        var latchAddr = Object.keys(CANONICAL).filter(function(k){ return CANONICAL[k] === "LATCH"; })[0];
+        runGuard(latchAddr, true);
+      } else {
+        guardInput.value = ex;
+        runGuard(guardInput.value);
+      }
     });
   });
   $("#guardCopyAddr").addEventListener("click", function(){
